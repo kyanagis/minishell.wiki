@@ -124,19 +124,23 @@ typedef struct s_free_table
 - 全体フロー図（所有権とエラー伝搬）:
 ```mermaid
 flowchart TD
-    A[readline line] -->|ft_set_tokens| B[tokenize -> t_lexout]
-    B -->|ok| C[parse_tokens -> t_pipeline]
-    B -->|fail| L[last_status=1]
-    C -->|syntax ok| D[expand_pipeline\n(update argv/redir arg)]
-    C -->|syntax err| M[last_status=258]
-    D -->|ok| E[execute_commands\n(fork/exec/wait)]
-    D -->|fail| N[last_status=1 if 0]
-    E --> F[last_status=status_from_exec]
-    L --> G[ft_release(table)]
+    A["readline line"] -->|ft_set_tokens| B["tokenize -> t_lexout"]
+    B -->|ok| C["parse_tokens -> t_pipeline"]
+    B -->|fail| L["last_status = 1"]
+
+    C -->|syntax ok| D["expand_pipeline<br/>(update argv/redir arg)"]
+    C -->|syntax err| M["last_status = 258"]
+
+    D -->|ok| E["execute_commands<br/>(fork/exec/wait)"]
+    D -->|fail| N["last_status = 1"]
+
+    E --> F["last_status = status_from_exec"]
+
+    L --> G["ft_release(table)"]
     M --> G
     N --> G
     F --> G
-    G --> H[next prompt]
+    G --> H["next prompt"]
 ```
 
 ## 6. 境界条件・エラー
