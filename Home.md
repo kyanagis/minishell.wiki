@@ -1,10 +1,10 @@
 # minishell
 
-- [shell](./shell.md)
-- [lexer](./lexer.md)
-- [parser](./parser.md)
-- [expand](./expand.md)
-- [executor](./executor.md)
+- [shell](./shell)
+- [lexer](./lexer)
+- [parser](./parser)
+- [expand](./expand)
+- [executor](./executor)
 - [sig](./sig.md)
 - [builtins](./builtins.md)
 
