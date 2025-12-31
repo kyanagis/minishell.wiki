@@ -6,6 +6,7 @@
 - [expand](./expand.md)
 - [executor](./executor.md)
 - [sig](./sig.md)
+- [builtins](./builtins.md)
 
 ## Sources
 - src/main.c
