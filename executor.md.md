@@ -114,23 +114,23 @@ flowchart LR
         P1["pipe1"]:::pipe
     end
 
-    C1["cmd0 child"] -->|"stdout dup2 -> pipe0 write end (fd=1)"| P0
-    P0 -->|"pipe0 read end (fd=0)"| C2["cmd1 child"]
+    C1["cmd0 child"] -->|"stdout dup2 -> pipe0 write end (fd=1)"|P0
+    P0 -->|"pipe0 read end (fd=0)"|C2["cmd1 child"]
 
-    C2 -->|"stdout dup2 -> pipe1 write end (fd=1)"| P1
-    P1 -->|"pipe1 read end (fd=0)"| C3["cmd2 child"]
+    C2 -->|"stdout dup2 -> pipe1 write end (fd=1)"|P1
+    P1 -->|"pipe1 read end (fd=0)"|C3["cmd2 child"]
 ```
 - heredoc 処理フロー:
 ```mermaid
 flowchart TD
     A["prepare_redirections<br/>redir kind = HEREDOC"]
-      --> B["collect_chunks<br/>readline(&quot;&gt; &quot;)"]
+      --> B["collect_chunks<br/>readline('> ')"]
 
-    B -->|"EOF before delimiter"| C["set last_status = 130?<br/>and/or warning"]
-    B -->|"delimiter matched"| D{"total_len >= 4096?"}
+    B -->|"EOF before delimiter"|C["set last_status = 130?<br/>and/or warning"]
+    B -->|"delimiter matched"|D{"total_len >= 4096?"}
 
-    D -->|"Yes"| E["open_temp_file<br/>write_chunks<br/>open for read<br/>unlink"]
-    D -->|"No"|  F["pipe()<br/>write_chunks<br/>return read end"]
+    D -->|"Yes"|E["open_temp_file<br/>write_chunks<br/>open for read<br/>unlink"]
+    D -->|"No"|F["pipe()<br/>write_chunks<br/>return read end"]
 
     E --> G["store as tgt.in_fd"]
     F --> G
