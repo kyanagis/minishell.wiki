@@ -107,25 +107,32 @@ typedef struct s_hd_chunk
 - パイプライン接続図（3 コマンド例）:
 ```mermaid
 flowchart LR
-    subgraph parent
-    P0[pipe 0]:::pipe
-    P1[pipe 1]:::pipe
-    end
-    C1[cmd0 child] -->|stdout dup2->P0[1]| P0
-    P0 -->|read end P0[0]| C2[cmd1 child]
-    C2 -->|stdout dup2->P1[1]| P1
-    P1 -->|read end P1[0]| C3[cmd2 child]
     classDef pipe fill:#eef,stroke:#66c
+
+    subgraph parent["parent process"]
+        P0["pipe0"]:::pipe
+        P1["pipe1"]:::pipe
+    end
+
+    C1["cmd0 child"] -->|"stdout dup2 -> pipe0 write end (fd=1)"| P0
+    P0 -->|"pipe0 read end (fd=0)"| C2["cmd1 child"]
+
+    C2 -->|"stdout dup2 -> pipe1 write end (fd=1)"| P1
+    P1 -->|"pipe1 read end (fd=0)"| C3["cmd2 child"]
 ```
 - heredoc 処理フロー:
 ```mermaid
 flowchart TD
-    A[prepare_redirections\nredir kind=HEREDOC] --> B[collect_chunks\nreadline \"> \"]
-    B -->|EOF without delim| C[set last_status=130? warning]
-    B -->|got delim| D{total_len >= 4096?}
-    D -->|Yes| E[open_temp_file\nwrite_chunks\nopen for read\nunlink]
-    D -->|No| F[open_pipe_reader\nwrite_chunks\nreturn pipe read end]
-    E --> G[store as tgt.in_fd]
+    A["prepare_redirections<br/>redir kind = HEREDOC"]
+      --> B["collect_chunks<br/>readline(&quot;&gt; &quot;)"]
+
+    B -->|"EOF before delimiter"| C["set last_status = 130?<br/>and/or warning"]
+    B -->|"delimiter matched"| D{"total_len >= 4096?"}
+
+    D -->|"Yes"| E["open_temp_file<br/>write_chunks<br/>open for read<br/>unlink"]
+    D -->|"No"|  F["pipe()<br/>write_chunks<br/>return read end"]
+
+    E --> G["store as tgt.in_fd"]
     F --> G
 ```
 
