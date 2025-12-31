@@ -158,7 +158,7 @@ flowchart TD
 - heredoc: `collect_chunks` が確保した `t_hd_chunk` を必ず `free_chunks` で解放。大きい場合は `.heredoc_<hex>` を生成し、読み取り FD を開いた後 `unlink`。
 - 環境: `ensure_env_list` で 1 度だけリスト化し、`sync_envp` で `envp` を再構築する（主に builtin 実行後）。
 
-## 8. テスト観点
+## 8. TODOテスト
 - プロンプトでの `Ctrl-C` が `$?=130` を設定し履歴に残さないこと。
 - 未閉クォートで `tokenize` が `NULL` を返し、`ft_release` によってリークしないこと。
 - `|` だけの入力や `echo >` で `258` が返ること。
@@ -170,5 +170,3 @@ flowchart TD
 - PATH が空/未設定でも絶対パス指定は実行できること、相対/コマンド名指定は 127 になること。
 - builtin を含む単一コマンドで親実行となり、リダイレクト適用後に `sync_envp` が呼ばれること（builtin の挙動自体は対象外）。
 
-## 9. 未確認事項
-- なし
